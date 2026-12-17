@@ -1,0 +1,171 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>M.Ravi Achyar — Digital Payment</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap"
+    rel="stylesheet"
+  />
+  <link rel="stylesheet" href="css/style.css" />
+</head>
+<body>
+  <main class="page-wrapper">
+    <section class="payment-container" aria-label="Halaman Pembayaran Digital">
+      <!-- Header: Identitas Penerima -->
+      <header class="recipient-header">
+        <div id="recipient-avatar" class="recipient-avatar">
+          <img
+            id="recipient-avatar-img"
+            class="recipient-avatar-img"
+            src="assets/profile/avatar.png"
+            alt="Foto profil M.Ravi Achyar"
+          />
+          <svg
+            id="recipient-avatar-fallback"
+            class="recipient-avatar-fallback"
+            viewBox="0 0 48 48"
+            fill="none"
+            xmlns="http://www.w3.org/2000/svg"
+            aria-hidden="true"
+            hidden
+          >
+            <rect width="48" height="48" rx="24" fill="#111827" />
+            <text
+              x="24"
+              y="29"
+              text-anchor="middle"
+              fill="#FFFFFF"
+              font-family="Inter, sans-serif"
+              font-size="16"
+              font-weight="600"
+              letter-spacing="0.04em"
+            >MR</text>
+          </svg>
+        </div>
+        <div class="recipient-info">
+          <h1 class="recipient-name">M.Ravi Achyar</h1>
+          <p class="recipient-subtitle">Pembayaran &amp; Donasi Digital</p>
+        </div>
+      </header>
+
+      <hr class="divider" />
+
+      <!-- Bagian Utama: Daftar Metode Pembayaran -->
+      <section class="methods-section" aria-labelledby="methods-heading">
+        <h2 id="methods-heading" class="section-title">Choose a payment method</h2>
+        <div
+          id="payment-methods-grid"
+          class="methods-grid"
+          role="radiogroup"
+          aria-label="Pilihan metode pembayaran"
+        >
+          <!-- Diisi secara dinamis oleh script.ts -->
+        </div>
+      </section>
+
+      <!-- Placeholder sebelum metode dipilih -->
+      <section id="payment-empty-section" class="empty-section">
+        <div class="empty-card">
+          <div class="empty-icon" aria-hidden="true">
+            <svg viewBox="0 0 20 20" fill="none" xmlns="http://www.w3.org/2000/svg">
+              <path
+                d="M10 15V5M10 5L6 9M10 5L14 9"
+                stroke="currentColor"
+                stroke-width="1.7"
+                stroke-linecap="round"
+                stroke-linejoin="round"
+              />
+            </svg>
+          </div>
+          <p class="empty-text">Choose a payment method above to view details.</p>
+        </div>
+      </section>
+
+      <!-- Bagian Detail Pembayaran (muncul setelah metode dipilih) -->
+      <section
+        id="payment-detail-section"
+        class="detail-section"
+        aria-live="polite"
+        hidden
+      >
+        <div class="detail-card">
+          <div class="detail-header">
+            <div id="detail-logo" class="detail-logo" aria-hidden="true"></div>
+            <div class="detail-title-group">
+              <h3 id="detail-method-name" class="detail-method-name"></h3>
+              <span id="detail-account-holder" class="detail-method-holder"></span>
+            </div>
+          </div>
+
+          <div class="account-number-box">
+            <span id="detail-number-label" class="account-number-label">Nomor Rekening</span>
+            <p id="detail-account-number" class="account-number-value"></p>
+          </div>
+
+          <button
+            type="button"
+            id="copy-button"
+            class="copy-button"
+            aria-label="Salin nomor rekening"
+          >
+            <svg
+              id="copy-icon"
+              class="copy-icon"
+              viewBox="0 0 20 20"
+              fill="none"
+              xmlns="http://www.w3.org/2000/svg"
+              aria-hidden="true"
+            >
+              <rect x="7" y="7" width="10" height="10" rx="2" stroke="currentColor" stroke-width="1.6" />
+              <path
+                d="M13 7V5C13 3.89543 12.1046 3 11 3H5C3.89543 3 3 3.89543 3 5V11C3 12.1046 3.89543 13 5 13H7"
+                stroke="currentColor"
+                stroke-width="1.6"
+              />
+            </svg>
+            <svg
+              id="check-icon"
+              class="copy-icon"
+              viewBox="0 0 20 20"
+              fill="none"
+              xmlns="http://www.w3.org/2000/svg"
+              aria-hidden="true"
+              hidden
+            >
+              <path
+                d="M4.5 10.5L8.25 14.25L15.5 6.25"
+                stroke="currentColor"
+                stroke-width="2"
+                stroke-linecap="round"
+                stroke-linejoin="round"
+              />
+            </svg>
+            <span id="copy-button-text">Copy</span>
+          </button>
+        </div>
+      </section>
+    </section>
+  </main>
+
+  <!-- Toast Notifikasi -->
+  <div id="toast" class="toast" role="status" aria-live="polite" hidden>
+    <svg class="toast-icon" viewBox="0 0 20 20" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+      <circle cx="10" cy="10" r="9" fill="#10B981" />
+      <path
+        d="M6.25 10.25L8.75 12.75L13.75 7.5"
+        stroke="#FFFFFF"
+        stroke-width="1.8"
+        stroke-linecap="round"
+        stroke-linejoin="round"
+      />
+    </svg>
+    <span id="toast-message">Nomor rekening berhasil disalin</span>
+  </div>
+
+  <script src="dist/script.js"></script>
+</body>
+</html>

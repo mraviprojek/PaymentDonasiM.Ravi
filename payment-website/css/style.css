@@ -1,0 +1,608 @@
+/* ==========================================================================
+   Reset & Base Variables (Terinspirasi dari pay.haerin.page)
+   ========================================================================== */
+:root {
+  --bg-page: #f5f7fb;
+  --bg-surface: #ffffff;
+  --bg-subtle: #f8fafd;
+  --bg-hover: #fbfdff;
+  --bg-selected: #f2f8ff;
+
+  --text-primary: #172033;
+  --text-secondary: #4b5563;
+  --text-muted: #64748b;
+
+  --border-container: #dde3ef;
+  --border-divider: #e8ecf3;
+  --border-card: #e1e6ef;
+  --border-hover: #afd6ff;
+  --border-active: #1677ff;
+
+  --accent-primary: #1677ff;
+  --accent-primary-hover: #0958d9;
+  --accent-success: #059669;
+  --accent-error: #dc2626;
+
+  --shadow-container: 0 1px 3px rgba(15, 23, 42, 0.04);
+  --shadow-toast: 0 10px 25px rgba(15, 23, 42, 0.14);
+
+  --radius-container: 28px;
+  --radius-card: 16px;
+  --radius-button: 12px;
+  --transition-fast: 180ms cubic-bezier(0.4, 0, 0.2, 1);
+  --transition-smooth: 260ms cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+html {
+  font-size: 16px;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+body {
+  font-family: "Inter", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+  background-color: var(--bg-page);
+  color: var(--text-primary);
+  line-height: 1.5;
+  min-height: 100dvh;
+}
+
+/* ==========================================================================
+   Layout Container
+   ========================================================================== */
+.page-wrapper {
+  min-height: 100dvh;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 32px;
+}
+
+.payment-container {
+  width: 100%;
+  max-width: 960px;
+  background-color: var(--bg-surface);
+  border: 1px solid var(--border-container);
+  border-radius: var(--radius-container);
+  box-shadow: var(--shadow-container);
+  overflow: hidden;
+}
+
+/* ==========================================================================
+   Header: Recipient Identity
+   ========================================================================== */
+.recipient-header {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 16px 32px;
+  border-bottom: 1px solid var(--border-divider);
+}
+
+.recipient-avatar {
+  width: 34px;
+  height: 34px;
+  flex-shrink: 0;
+  border-radius: 10px;
+  overflow: hidden;
+  border: 1px solid var(--border-container);
+}
+
+.recipient-avatar svg,
+.recipient-avatar-img {
+  width: 100%;
+  height: 100%;
+  display: block;
+  object-fit: cover;
+}
+
+.recipient-avatar-img[hidden],
+.recipient-avatar-fallback[hidden] {
+  display: none;
+}
+
+.recipient-info {
+  min-width: 0;
+  display: flex;
+  align-items: baseline;
+  gap: 8px;
+}
+
+.recipient-name {
+  font-size: 0.9375rem;
+  font-weight: 800;
+  color: var(--text-primary);
+  letter-spacing: -0.03em;
+  line-height: 1.3;
+}
+
+.recipient-subtitle {
+  display: none;
+}
+
+.divider {
+  display: none;
+}
+
+/* ==========================================================================
+   Payment Methods Grid
+   ========================================================================== */
+.methods-section {
+  padding: 36px 40px 40px;
+}
+
+.section-title {
+  font-size: 1.5rem;
+  font-weight: 800;
+  color: var(--text-primary);
+  margin-bottom: 20px;
+  letter-spacing: -0.03em;
+}
+
+.methods-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 12px;
+}
+
+.method-card {
+  position: relative;
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  width: 100%;
+  min-height: 92px;
+  padding: 14px 16px;
+  background-color: var(--bg-surface);
+  border: 1.5px solid var(--border-card);
+  border-radius: var(--radius-card);
+  cursor: pointer;
+  text-align: left;
+  font-family: inherit;
+  transition:
+    border-color var(--transition-fast),
+    background-color var(--transition-fast),
+    box-shadow var(--transition-fast);
+}
+
+.method-card:hover {
+  border-color: var(--border-hover);
+  background-color: var(--bg-hover);
+}
+
+.method-card:focus-visible {
+  outline: 2px solid var(--accent-primary);
+  outline-offset: 2px;
+}
+
+.method-card.is-selected {
+  border-color: var(--border-active);
+  background-color: var(--bg-selected);
+}
+
+.method-logo {
+  width: 44px;
+  height: 44px;
+  flex-shrink: 0;
+  border-radius: 12px;
+  overflow: hidden;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background-color: var(--bg-surface);
+  border: 1px solid rgba(15, 23, 42, 0.08);
+}
+
+.method-logo svg {
+  width: 100%;
+  height: 100%;
+  display: block;
+}
+
+.method-logo-img {
+  width: 100%;
+  height: 100%;
+  display: block;
+  object-fit: cover;
+}
+
+.method-logo-img.is-contain {
+  object-fit: contain;
+  padding: 6px;
+}
+
+.method-meta {
+  min-width: 0;
+  flex: 1;
+}
+
+.method-name {
+  display: block;
+  font-size: 0.95rem;
+  font-weight: 700;
+  color: var(--text-primary);
+  line-height: 1.3;
+  letter-spacing: -0.015em;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.method-category {
+  display: block;
+  font-size: 0.8125rem;
+  color: var(--text-muted);
+  margin-top: 2px;
+}
+
+.method-check {
+  width: 20px;
+  height: 20px;
+  flex-shrink: 0;
+  border-radius: 50%;
+  border: 1.5px solid var(--border-card);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  transition:
+    background-color var(--transition-fast),
+    border-color var(--transition-fast),
+    transform var(--transition-fast);
+}
+
+.method-check svg {
+  width: 12px;
+  height: 12px;
+  opacity: 0;
+  transform: scale(0.6);
+  transition:
+    opacity var(--transition-fast),
+    transform var(--transition-fast);
+}
+
+.method-card.is-selected .method-check {
+  background-color: var(--accent-primary);
+  border-color: var(--accent-primary);
+}
+
+.method-card.is-selected .method-check svg {
+  opacity: 1;
+  transform: scale(1);
+}
+
+/* ==========================================================================
+   Empty State Placeholder
+   ========================================================================== */
+.empty-section {
+  padding: 0 40px 40px;
+}
+
+.empty-section[hidden] {
+  display: none;
+}
+
+.empty-card {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  padding: 16px 18px;
+  border: 1.5px dashed #d5deec;
+  border-radius: var(--radius-card);
+  background-color: #fafcff;
+}
+
+.empty-icon {
+  width: 34px;
+  height: 34px;
+  flex-shrink: 0;
+  border-radius: 10px;
+  background-color: #eef2f8;
+  color: #64748b;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.empty-icon svg {
+  width: 18px;
+  height: 18px;
+}
+
+.empty-text {
+  font-size: 0.9rem;
+  color: var(--text-muted);
+  line-height: 1.4;
+}
+
+/* ==========================================================================
+   Payment Detail Section
+   ========================================================================== */
+.detail-section {
+  padding: 0 40px 40px;
+}
+
+.detail-section.is-visible {
+  animation: fadeSlideUp var(--transition-smooth) forwards;
+}
+
+@keyframes fadeSlideUp {
+  from {
+    opacity: 0;
+    transform: translateY(8px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.detail-card {
+  background-color: #f4f9ff;
+  border: 1px solid #cce3ff;
+  border-radius: var(--radius-card);
+  padding: 22px;
+}
+
+.detail-header {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  margin-bottom: 18px;
+}
+
+.detail-logo {
+  width: 44px;
+  height: 44px;
+  border-radius: 12px;
+  overflow: hidden;
+  flex-shrink: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background-color: var(--bg-surface);
+  border: 1px solid rgba(15, 23, 42, 0.08);
+}
+
+.detail-logo svg {
+  width: 100%;
+  height: 100%;
+  display: block;
+}
+
+.detail-method-name {
+  font-size: 1rem;
+  font-weight: 700;
+  color: var(--text-primary);
+  line-height: 1.3;
+}
+
+.detail-method-holder {
+  display: block;
+  font-size: 0.875rem;
+  color: var(--text-muted);
+  margin-top: 2px;
+}
+
+/* Account Number & Copy Button */
+.account-number-box {
+  background-color: var(--bg-surface);
+  border: 1px solid var(--border-card);
+  border-radius: 12px;
+  padding: 16px 18px;
+  text-align: left;
+  margin-bottom: 14px;
+}
+
+.account-number-label {
+  display: block;
+  font-size: 0.72rem;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+  color: var(--text-muted);
+  margin-bottom: 4px;
+}
+
+.account-number-value {
+  font-size: 1.375rem;
+  font-weight: 800;
+  color: var(--text-primary);
+  letter-spacing: 0.02em;
+  font-variant-numeric: tabular-nums;
+  word-break: break-all;
+}
+
+.copy-button {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  width: 100%;
+  padding: 12px 20px;
+  background-color: var(--accent-primary);
+  color: #ffffff;
+  border: none;
+  border-radius: var(--radius-button);
+  font-family: inherit;
+  font-size: 0.925rem;
+  font-weight: 600;
+  cursor: pointer;
+  transition:
+    background-color var(--transition-fast),
+    transform var(--transition-fast);
+}
+
+.copy-button:hover {
+  background-color: var(--accent-primary-hover);
+}
+
+.copy-button:active {
+  transform: scale(0.99);
+}
+
+.copy-button:focus-visible {
+  outline: 2px solid var(--accent-primary);
+  outline-offset: 2px;
+}
+
+.copy-button.is-copied {
+  background-color: var(--accent-success);
+}
+
+.copy-button.is-copied:hover {
+  background-color: var(--accent-success);
+}
+
+.copy-icon {
+  width: 18px;
+  height: 18px;
+  flex-shrink: 0;
+}
+
+/* ==========================================================================
+   Toast Notification
+   ========================================================================== */
+.toast {
+  position: fixed;
+  left: 50%;
+  bottom: 24px;
+  transform: translateX(-50%) translateY(16px);
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 12px 18px;
+  background-color: #172033;
+  color: #ffffff;
+  border-radius: 999px;
+  font-size: 0.875rem;
+  font-weight: 500;
+  box-shadow: var(--shadow-toast);
+  opacity: 0;
+  pointer-events: none;
+  transition:
+    opacity var(--transition-fast),
+    transform var(--transition-smooth);
+  z-index: 100;
+  max-width: calc(100vw - 32px);
+}
+
+.toast[hidden] {
+  display: none;
+}
+
+.toast.is-visible {
+  opacity: 1;
+  transform: translateX(-50%) translateY(0);
+}
+
+.toast.is-error {
+  background-color: var(--accent-error);
+}
+
+.toast-icon {
+  width: 18px;
+  height: 18px;
+  flex-shrink: 0;
+}
+
+/* ==========================================================================
+   Responsive Design (3 Kolom Vertikal seperti Screenshot Mobile)
+   ========================================================================== */
+@media (max-width: 640px) {
+  .page-wrapper {
+    padding: 16px 12px;
+  }
+
+  .payment-container {
+    border-radius: 24px;
+  }
+
+  .recipient-header {
+    padding: 14px 18px;
+  }
+
+  .methods-section {
+    padding: 20px 18px 20px;
+  }
+
+  .empty-section,
+  .detail-section {
+    padding: 0 18px 22px;
+  }
+
+  .section-title {
+    font-size: 1.15rem;
+    margin-bottom: 14px;
+  }
+
+  .methods-grid {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 10px;
+  }
+
+  .method-card {
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    text-align: center;
+    aspect-ratio: 4 / 3;
+    min-height: 0;
+    padding: 10px 6px;
+    gap: 6px;
+    border-radius: 14px;
+  }
+
+  .method-logo {
+    width: 36px;
+    height: 36px;
+    border-radius: 10px;
+  }
+
+  .method-meta {
+    flex: none;
+    width: 100%;
+  }
+
+  .method-name {
+    font-size: 0.78rem;
+    font-weight: 700;
+  }
+
+  .method-category {
+    display: none;
+  }
+
+  .method-check {
+    position: absolute;
+    top: 6px;
+    right: 6px;
+    width: 18px;
+    height: 18px;
+    opacity: 0;
+    border: none;
+  }
+
+  .method-card.is-selected .method-check {
+    opacity: 1;
+  }
+
+  .detail-card {
+    padding: 16px;
+  }
+
+  .account-number-box {
+    padding: 14px;
+  }
+
+  .account-number-value {
+    font-size: 1.2rem;
+  }
+}
